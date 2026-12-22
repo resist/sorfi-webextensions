@@ -1,11 +1,13 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="hu" style="width: 600px; min-width: 600px; height: auto; min-height: 100px; max-height: 600px; padding:0;margin:0">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="author" content="resist">
 	<title>Sorozat figyelő felirat értesítő</title>
-	<script src="sf-ch.js"></script>
+	<link href="../css/sorfi-bootstrap-chrome.css" rel="stylesheet" id="theme">
+	<link href="../css/themify-icons.css" rel="stylesheet">
+	<script src="sf-ch.js" type="module"></script>
 	<style>
 		.btn-sfw {
 			cursor: pointer;
@@ -23,16 +25,14 @@
 			text-decoration: none !important;
 		}
 
-		.ti-new-window:before {
-			content: "#";
+		.mark-button {
+			padding: 0;
+			border: 0;
+			background: none;
 		}
 
-		.text-brown {
-			color: #8b4513;
-		}
-
-		.text-orange {
-			color: #ffA500;
+		.mark-button:disabled {
+			opacity: 0.4;
 		}
 	</style>
 </head>
@@ -50,14 +50,36 @@
 			</div>
 
 			<div class="row">
-				<div class="col-12" id="sfdata"></div>
+				<div class="col-12">
+					<p id="message" role="status" class="mb-1"></p>
+					<p id="connect" hidden>
+						A használathoz kapcsold össze a kiterjesztést a Sorozat figyelő fiókoddal:
+						<a href="https://sorfi.org/beallitasok#account" target="_blank" class="btn btn-primary btn-sm">Összekapcsolás</a>
+					</p>
+					<button type="button" id="permission" class="btn btn-primary mb-2" hidden>Hozzáférés engedélyezése a sorfi.org oldalhoz</button>
+					<div id="sfdata"></div>
+				</div>
 			</div>
 
 			<div class="row">
 				<div id="footer" class="col-12 text-muted">
+					<small><a href="sf-ch-opt.html" target="_blank">Beállítások</a></small>
 					<small class="float-end text-muted me-2">Sorozat figyelő</small>
 				</div>
 			</div>
 		</div>
+
+		<template id="episode-row">
+			<div class="row rounded me-2 my-1" style="line-height: 1rem; margin-left: 2px;">
+				<div class="col-2 text-center align-content-center py-2">
+					<small><span class="c-date"></span><br><span class="c-day"></span></small>
+				</div>
+				<div class="col-10 py-1">
+					<span class="c-controls float-end py-1 text-end"></span>
+					<a class="c-programme fw-bold" target="_blank"></a>
+					<br><small><a class="c-episode-title text-muted text-decoration-none" target="_blank"></a></small>
+				</div>
+			</div>
+		</template>
 	</body>
 </html>

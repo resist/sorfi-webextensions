@@ -1,50 +1,55 @@
-﻿{
-  "name": "Sorozat figyel\u0151 felirat értesítő",
-  "version": "5.0.1",
+{
+  "name": "Sorozat figyelő felirat értesítő",
+  "version": "5.2.0",
   "manifest_version": 3,
   "description": "Sorozat figyelő felirat értesítő",
   "homepage_url": "https://sorfi.org",
-  "icons":
-  {
+  "minimum_chrome_version": "121",
+  "icons": {
     "16": "assets/sorfi_icon16.png",
     "19": "assets/sorfi_icon19.png",
     "48": "assets/sorfi_icon48.png",
     "64": "assets/sorfi_icon64.png",
     "128": "assets/sorfi_icon128.png"
   },
-  "background":
-  {
-    "service_worker": "src/sf-ch-bg.js"
+  "background": {
+    "service_worker": "src/sf-ch-bg.js",
+    "scripts": ["src/sf-ch-bg.js"],
+    "type": "module"
   },
-  "options_ui":
-  {
+  "options_ui": {
     "page": "src/sf-ch-opt.html",
-    "open_in_tab": false
-  },
-  "host_permissions": [
-    "https://sorfi.org/*"
-  ],
-  "permissions":
-  [
-    "notifications",
-    "storage",
-    "alarms"
-  ],
-  "action":
-  {
-    "default_popup": "src/sf-ch.html",
-    "default_icon": "assets/sorfi_icon19.png",
-    "default_title": "Sorozat figyel\u0151"
+    "open_in_tab": true
   },
   "omnibox": {
     "keyword": "sf"
   },
+  "content_scripts": [
+    {
+      "matches": ["https://sorfi.org/beallitasok*"],
+      "js": ["src/sf-ch-connect.js"]
+    }
+  ],
+  "host_permissions": [
+    "https://sorfi.org/*"
+  ],
+  "permissions": [
+    "notifications",
+    "storage",
+    "alarms"
+  ],
+  "action": {
+    "default_popup": "src/sf-ch.html",
+    "default_icon": "assets/sorfi_icon19.png",
+    "default_title": "Sorozat figyelő"
+  },
   "browser_specific_settings": {
     "gecko": {
-      "id": "{4c3a131d-c5f0-46b7-aac0-e5c1c7947c28}"
+      "id": "{1c20eae6-63a4-4a54-a118-cef48352ab45}",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["authenticationInfo"]
+      }
     }
-  },
-  "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'self'"
   }
 }

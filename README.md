@@ -16,8 +16,17 @@ https://github.com/resist/sorfi-webextensions/
 
 ## Usage
 
-API key must be set in extension's options page. API key can be found at the bottom of Sorfi Settings page.
++ Connect the extension to the account by the button of the [Sorfi settings page](https://sorfi.org/beallitasok#account), or copy the API key from there to the options page of the extension.
++ Search programmes in the address bar: `sf`, space, title.
+
 For more details visit wiki: https://sorfi.org/dokumentacio/app
+
+## Build
+
++ The same package is used in every browser (Manifest V3, Chrome 121+, Firefox 140+): `./build.sh` creates `dist/sorfi-<version>.zip`. Increase `version` in `chrome/manifest.json` first.
++ Temporary installation in Firefox: `about:debugging#/runtime/this-firefox`, select `chrome/manifest.json`.
++ Temporary installation in Chrome: `chrome://extensions`, developer mode, load the unpacked `chrome` directory.
++ The gecko id of the manifest must be the same as the id in the Firefox store, do not change it.
 
 ## Releases and builds
 
